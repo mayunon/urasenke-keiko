@@ -285,6 +285,7 @@ const DATA = [
   ["流し点","ながしだて","少人数で話をしながら気軽に行う点前",1,0,1,0],
   ["中置き","なかおき","風炉を畳中央に据える10月限定の点前",1,1,0,0],
   ["続き薄","つづきうす","茶事で後炭を省き、濃茶から続けて薄茶を点てる",1,0,1,0],
+  ["立礼","りゅうれい","椅子とテーブル（立礼棚）で行う点前。畳に座らずにお茶を点てる",1,0,1,0,null,"https://youtu.be/THL8AeOGWcg"],
 ]],
 ["炭手前","","茶事の中で炭をつぐ所作そのものを稽古する点前",[
   ["初炭手前","しょずみ","茶事の最初に亭主が行う炭手前",1,0,1,0],
@@ -373,15 +374,15 @@ function render(){
     g.innerHTML = `<h2>${cat}${catNote?`<span>${catNote}</span>`:''}</h2>`;
     filtered.forEach(([name,kana,desc,f,F,r,R,steps,video]) => {
       const row = document.createElement('div');
+      const videos = !video ? [] : (Array.isArray(video) ? video : [['動画で見る（YouTube）', video]]);
+      const videoHtml = videos.length
+        ? `<div class="video-links">${videos.map(([label,url]) =>
+            `<a class="video-link" href="${url}" target="_blank" rel="noopener noreferrer">▶ ${label}</a>`
+          ).join('')}</div>`
+        : '';
       if(steps){
         row.className = 'item kihon';
         const stepsHtml = steps.map(s => `<li>${s}</li>`).join('');
-        const videos = !video ? [] : (Array.isArray(video) ? video : [['動画で見る（YouTube）', video]]);
-        const videoHtml = videos.length
-          ? `<div class="video-links">${videos.map(([label,url]) =>
-              `<a class="video-link" href="${url}" target="_blank" rel="noopener noreferrer">▶ ${label}</a>`
-            ).join('')}</div>`
-          : '';
         row.innerHTML = `
           <div class="name">${name}${kana?`<small>${kana}</small>`:''}</div>
           <div class="desc">${desc}</div>
@@ -391,7 +392,7 @@ function render(){
         row.className = 'item';
         row.innerHTML = `
           <div class="name">${name}${kana?`<small>${kana}</small>`:''}</div>
-          <div class="desc">${desc}</div>
+          <div class="desc">${desc}${videoHtml}</div>
           <div class="badges">
             <span class="badge ${f?'on furo':''}" title="風炉・薄茶">風薄</span>
             <span class="badge ${F?'on furo':''}" title="風炉・濃茶">風濃</span>
